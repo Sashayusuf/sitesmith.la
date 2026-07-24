@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteSmith — Done-for-you websites for local businesses</title>
+<meta name="description" content="Done-for-you websites for local businesses. Flat-fee tiers, a defined process, and a first complete draft within 5 business days of your ready-to-start checklist. Priority production available. Los Angeles.">
+<link rel="canonical" href="https://sitesmith.la/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SiteSmith">
+<meta property="og:title" content="SiteSmith — Done-for-you websites for local businesses">
+<meta property="og:description" content="Flat-fee tiers, a defined process, and a first complete draft within 5 business days of your ready-to-start checklist. Los Angeles.">
+<meta property="og:url" content="https://sitesmith.la/">
+<meta property="og:image" content="https://sitesmith.la/assets/hero-workbench.jpg">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="768">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "SiteSmith",
+  "url": "https://sitesmith.la/",
+  "description": "Done-for-you websites for local businesses on a flat-fee, defined-scope process.",
+  "areaServed": "Los Angeles, CA",
+  "image": "https://sitesmith.la/assets/hero-workbench.jpg"
+}
+</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,501,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============ Lights On — cool-light studio, amber light as the only accent ============
+   Register: caption-under-rule (labels sit UNDER a hairline rule, museum-placard style).
+   Voice: documentarian. Rhetoric: borrowed voice. Two families: Gambetta + Public Sans. */
+:root{
+  --paper:#f5f7f9; --panel:#fdfefe; --ink:#1d2126; --ink-soft:#4c525a;
+  --rule:#d7dce1; --amber:#c9861b; --amber-deep:#a86c10; --lit:#fdf3dd;
+  --ease-settle:cubic-bezier(0.23,1,0.32,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 "Public Sans",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+a{color:inherit}
+/* caption-under-rule: the load-bearing register */
+.cap{border-top:1px solid var(--rule);margin-top:.9rem;padding-top:.5rem;
+  font-size:.8rem;color:var(--ink-soft)}
+.cap b{font-weight:600;color:var(--ink)}
+.bracket{color:#68707a;font-style:normal}
+/* masthead */
+header{padding:2.2rem 0 0}
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.mark{font-family:Gambetta,serif;font-size:1.35rem;font-weight:700;letter-spacing:.01em}
+.mast a.quiet{font-size:.85rem;color:var(--ink-soft);text-decoration:underline;
+  text-underline-offset:3px}
+header .cap{margin-top:.7rem}
+/* hero */
+.hero{padding:clamp(2.5rem,6vh,4.5rem) 0 1rem}
+.quote{font-family:Gambetta,serif;font-weight:500;font-style:italic;
+  font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.25;max-width:21ch}
+.hero .cap{max-width:46ch}
+/* the workbench scene */
+.bench{margin:2.6rem 0 0;position:relative}
+.scene{position:relative;background:linear-gradient(180deg,#eef1f4,#e7ebef);
+  border:1px solid var(--rule);padding:clamp(1.2rem,4vw,3rem) clamp(1rem,5vw,3.4rem) clamp(1.6rem,4vw,2.6rem);
+  overflow:hidden;border-radius:2px}
+/* the treated hero: an in-house photograph of the workbench itself (generated locally,
+   mflux FLUX.2 klein-9B, 2026-07-23 — no stock, no external license). Two grades of
+   ONE asset: cold and dim before, warm daylight after. */
+.ground{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.05) contrast(1.02) sepia(.12) brightness(1.0);
+  transition:filter 1.5s var(--ease-settle)}
+.js .scene:not(.lit) .ground{filter:grayscale(.55) brightness(.55) contrast(.98) saturate(.6)}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(243,246,248,.42),rgba(243,246,248,.06) 38%,rgba(240,243,246,.35));
+  transition:background 1.4s var(--ease-settle)}
+.scene.lit .scrim{background:linear-gradient(180deg,rgba(250,246,233,.34),rgba(250,246,233,.04) 38%,rgba(248,242,226,.3))}
+.scene::before{ /* the warm light itself — swept across on lit */
+  content:"";position:absolute;inset:-40% -20%;pointer-events:none;z-index:3;
+  background:radial-gradient(58% 68% at 50% 12%,rgba(252,214,140,.85),rgba(252,214,140,.28) 45%,rgba(252,214,140,0) 72%);
+  opacity:0;transform:translateX(-34%);transition:opacity 1.1s var(--ease-settle),transform 1.6s var(--ease-settle)}
+.scene.lit::before{opacity:1;transform:translateX(0)}
+.scene::after{ /* grain so the studio reads tactile, not plastic */
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scene.lit{background:linear-gradient(180deg,#f6f1e4,#efe6d2)}
+.scene{transition:background 1.4s var(--ease-settle)}
+/* the lamp + pull cord */
+.lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5;height:104px;width:150px}
+.lamp svg{display:block}
+.cord{position:absolute;top:64px;left:50%;transform:translate(56px,0);z-index:6;
+  background:none;border:none;cursor:pointer;padding:0;font:inherit;text-align:center}
+.cord .line{display:block;width:2px;height:46px;background:var(--ink);margin:0 auto;
+  transition:height .18s var(--ease-settle)}
+.cord .knob{display:block;width:13px;height:13px;border-radius:50%;
+  background:var(--amber);border:2px solid var(--amber-deep);margin:0 auto}
+.cord .say{display:block;margin-top:.45rem;font-size:.78rem;color:var(--ink-soft);
+  white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.cord:active .line{height:54px}
+.cord:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+/* narrow screens: the hanging cord's fixed offset collides with the frame —
+   swap to a compact in-flow switch pill above the frame */
+@media(max-width:600px){
+  .lamp{display:none}
+  .cord{position:relative;top:auto;left:auto;transform:none;display:flex;
+    align-items:center;gap:8px;width:fit-content;margin:0 auto;padding:7px 14px;
+    border:1px solid var(--rule);border-radius:999px;
+    background:rgba(253,254,254,.92);z-index:6}
+  .cord .line{display:none}
+  .cord .say{margin-top:0;white-space:normal}
+}
+/* device frame (device-bezel ground: sites shown as evidence, in frames) */
+.frame{position:relative;z-index:2;background:#fff;border:1px solid #c3c9cf;
+  border-radius:6px;box-shadow:0 1px 2px rgba(29,33,38,.10),0 6px 18px rgba(29,33,38,.08);
+  max-width:640px;margin:34px auto 0;overflow:hidden}
+.frame .chrome{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;
+  border-bottom:1px solid #e3e7ea;background:#f6f8f9}
+.frame .chrome i{width:7px;height:7px;border-radius:50%;background:#d3d8dc;display:block}
+.frame .chrome .url{margin-left:8px;font-size:.62rem;color:#9aa1a8;background:#eef1f3;
+  border-radius:3px;padding:2px 8px;flex:1;max-width:250px;white-space:nowrap;overflow:hidden}
+/* the mini site inside — two states, one markup */
+.mini{position:relative;padding:18px 20px 20px;min-height:274px;
+  transition:background .9s var(--ease-settle)}
+.mini > *{transition:all .9s var(--ease-settle)}
+/* AFTER (default, so the page is complete without JS) */
+.mini{background:#fbf6ec}
+.m-name{font-family:Gambetta,serif;font-weight:700;font-size:1.28rem;color:#3a3227}
+.m-tag{font-size:.68rem;color:#8b7c62;margin-top:2px}
+.m-hero{margin-top:12px;height:104px;border-radius:4px;overflow:hidden;position:relative;
+  background:linear-gradient(180deg,#f3e3c3,#e8d3a8)}
+.m-hero svg{position:absolute;inset:0;width:100%;height:100%}
+.m-row{display:flex;gap:14px;margin-top:12px;align-items:flex-start}
+.m-hours{font-size:.62rem;line-height:1.7;color:#6d604a;border-left:2px solid #d9c495;
+  padding-left:8px}
+.m-copy{flex:1}
+.m-copy i{display:block;height:6px;border-radius:3px;background:#e2d2ac;margin:6px 0}
+.m-copy i:nth-child(1){width:88%}.m-copy i:nth-child(2){width:70%}.m-copy i:nth-child(3){width:78%}
+.m-btn{display:inline-block;margin-top:10px;background:#b07f2c;color:#fff;font-size:.66rem;
+  font-weight:600;border-radius:3px;padding:5px 12px}
+.m-broken{position:absolute;inset:auto 16px 14px auto;font-size:.6rem;color:#b9542e;
+  opacity:0;transform:rotate(0deg)}
+/* BEFORE (applied while .scene is UNlit and JS is on) */
+.js .scene:not(.lit) .mini{background:#e7e9eb}
+.js .scene:not(.lit) .mini > *{filter:grayscale(1)}
+.js .scene:not(.lit) .m-name{font-family:"Public Sans",sans-serif;font-weight:600;
+  font-size:1rem;letter-spacing:.06em;color:#6a7076;transform:translateX(34%)}
+.js .scene:not(.lit) .m-tag{opacity:0}
+.js .scene:not(.lit) .m-hero{background:repeating-linear-gradient(45deg,#dcdfe2 0 12px,#d2d6d9 12px 24px)}
+.js .scene:not(.lit) .m-hero svg{opacity:0}
+.js .scene:not(.lit) .m-copy i{background:#c9cdd1;border-radius:0}
+.js .scene:not(.lit) .m-copy i:nth-child(1){width:99%}
+.js .scene:not(.lit) .m-copy i:nth-child(2){width:99%}
+.js .scene:not(.lit) .m-copy i:nth-child(3){width:52%;transform:translateY(8px)}
+.js .scene:not(.lit) .m-hours{opacity:.25;transform:translateY(10px)}
+.js .scene:not(.lit) .m-btn{background:#a4abb1;border-radius:0;transform:translateY(6px) rotate(-1.2deg)}
+.js .scene:not(.lit) .m-broken{opacity:1;transform:rotate(-2deg)}
+.scene .cap2{position:relative;z-index:2;max-width:640px;margin:1rem auto 0;
+  border-top:1px solid #b9c1c8;padding:.5rem .7rem .55rem;
+  font-size:.78rem;color:#33383f;display:flex;justify-content:space-between;gap:1rem;
+  background:rgba(250,251,252,.82);border-radius:0 0 3px 3px;
+  backdrop-filter:blur(4px)}
+.scene.lit .cap2{border-top-color:#cdb984;background:rgba(252,249,240,.82)}
+/* single ask */
+.ask{display:inline-block;background:var(--amber);color:#fff;font-weight:600;
+  padding:.8rem 1.5rem;border-radius:4px;text-decoration:none;font-size:.95rem;
+  box-shadow:0 1px 2px rgba(168,108,16,.35),0 4px 12px rgba(168,108,16,.22);
+  transition:transform .14s var(--ease-settle),box-shadow .14s var(--ease-settle)}
+.ask:hover{transform:translateY(-1px);box-shadow:0 2px 3px rgba(168,108,16,.35),0 8px 20px rgba(168,108,16,.25)}
+.ask:active{transform:translateY(0) scale(.98)}
+.ask:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero-ask{margin:2.4rem 0 0;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.hero-ask .aside{font-size:.85rem;color:var(--ink-soft);max-width:34ch}
+/* sections */
+section{padding:clamp(3rem,9vh,5.5rem) 0 0}
+h2{font-family:Gambetta,serif;font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem);
+  line-height:1.25;max-width:24ch}
+.lede{margin-top:.8rem;color:var(--ink-soft);max-width:52ch}
+/* exhibit 2 — assembly on scroll */
+.assembly{display:grid;grid-template-columns:minmax(220px,.9fr) 1.4fr;gap:clamp(1.5rem,4vw,3.5rem);
+  margin-top:2.4rem;align-items:start}
+@media(max-width:760px){.assembly{grid-template-columns:1fr}}
+.check{list-style:none;padding:0}
+/* desktop: the checklist runs down a long runway so the frame assembles
+   piece by piece as you scroll past each item (the frame stays sticky) */
+@media(min-width:761px){
+  .check li+li{margin-top:26vh}
+  .check{padding-bottom:16vh}
+}
+.check li{border-top:1px solid var(--rule);padding:.8rem 0 .8rem 2rem;position:relative;
+  color:var(--ink-soft);font-size:.92rem}
+.check li em{font-style:normal;color:var(--ink);font-weight:600}
+.check li::before{content:"";position:absolute;left:0;top:.95rem;width:15px;height:15px;
+  border:1.5px solid #b8bfc6;border-radius:3px;background:#fff;
+  transition:all .5s var(--ease-settle)}
+.check li::after{content:"";position:absolute;left:3px;top:1.12rem;width:9px;height:5px;
+  border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(0);
+  transition:transform .3s var(--ease-settle) .18s}
+.check li.done::before{background:var(--amber);border-color:var(--amber-deep)}
+.check li.done::after{transform:rotate(-45deg) scale(1)}
+.a-frame{position:sticky;top:2rem}
+.a-frame .mini{background:#fdf9f1;min-height:288px}
+/* parts arrive as checklist items check off */
+.p{opacity:1;transform:none;transition:opacity .7s var(--ease-settle),transform .7s var(--ease-settle)}
+.js .p.wait{opacity:0;transform:translateY(18px)}
+.js .p.wait.arrived{opacity:1;transform:none}
+.sd-name{font-family:Gambetta,serif;font-weight:700;font-size:1.3rem;color:#443a2a}
+.sd-sub{font-size:.66rem;color:#93815f;margin-top:2px}
+.sd-hero{margin-top:12px;height:112px;border-radius:4px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#f0e2c6,#e4d0a6)}
+.sd-hero svg{position:absolute;inset:0;width:100%;height:100%}
+.sd-grid{display:flex;gap:14px;margin-top:12px}
+.sd-grid .m-hours{border-left-color:#cdb98c}
+.sd-form{margin-top:10px;display:flex;gap:6px;align-items:center}
+.sd-form span{flex:1;border:1px solid #d8c9a4;background:#fff;border-radius:3px;
+  font-size:.62rem;color:#a3936f;padding:5px 8px}
+.sd-form b{background:#7d7a4c;color:#fff;font-size:.62rem;font-weight:600;border-radius:3px;
+  padding:5px 10px}
+/* tiers as museum placards */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+@media(max-width:760px){.tiers{grid-template-columns:1fr}}
+.placard{background:var(--panel);border:1px solid var(--rule);border-radius:2px;
+  padding:1.5rem 1.4rem 1.2rem;display:flex;flex-direction:column;min-height:238px}
+/* the lamp follows the page: it hangs over the tier we'd point you to */
+.placard.std{border-color:#d9c08a;position:relative;
+  background:
+    radial-gradient(90% 70% at 50% -8%, #fdf0d2 0%, rgba(253,240,210,0) 62%),
+    #fefaf1}
+.placard.std::before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:22px;
+  background:var(--ink);transform:translateX(-50%)}
+.placard.std::after{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  width:26px;height:11px;background:#2a2f35;
+  clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:2px}
+.tiers{padding-top:30px;margin-top:.4rem}
+.placard .price{font-family:Gambetta,serif;font-weight:700;font-size:2rem}
+.placard .name{font-size:.85rem;font-weight:600;margin-top:.1rem}
+.placard p{font-size:.85rem;color:var(--ink-soft);margin-top:.7rem;flex:1}
+.placard .cap{margin-top:1rem}
+/* production-schedule selector (priority service) */
+.speed{margin-top:2.2rem;border:0;padding:0}
+.speed legend{font-size:.85rem;font-weight:600;padding:0;margin-bottom:.6rem}
+.speed .opts{display:flex;gap:.6rem;flex-wrap:wrap}
+.speed input{position:absolute;opacity:0;pointer-events:none}
+.speed label{display:block;border:1px solid var(--rule);background:var(--panel);
+  border-radius:2px;padding:.6rem 1.1rem;font-size:.85rem;color:var(--ink-soft);
+  cursor:pointer;transition:background .3s var(--ease-settle),border-color .3s var(--ease-settle)}
+.speed label b{display:block;font-weight:600;color:var(--ink)}
+.speed input:checked+label{border-color:#d9c08a;
+  background:radial-gradient(90% 70% at 50% -8%, #fdf0d2 0%, rgba(253,240,210,0) 62%),#fefaf1;
+  color:var(--ink)}
+.speed input:focus-visible+label{outline:3px solid var(--ink);outline-offset:3px}
+.pri{display:none}
+#pricing:has(#speed-pri:checked) .pri{display:inline}
+#pricing:has(#speed-pri:checked) .std-only{display:none}
+/* process + closing */
+.process p{max-width:56ch;color:var(--ink-soft)}
+.process p+p{margin-top:.9rem}
+.close{padding-bottom:clamp(3rem,8vh,5rem);position:relative}
+.close::before{ /* the same warm light, resting on the closing ask */
+  content:"";position:absolute;inset:8% -8% -6% -8%;pointer-events:none;z-index:-1;
+  background:radial-gradient(46% 62% at 28% 58%, rgba(252,214,140,.32), rgba(252,214,140,0) 70%)}
+.close .ask{margin-top:1.6rem}
+footer{border-top:1px solid var(--rule);padding:1.6rem 0 2.4rem;margin-top:clamp(3rem,8vh,5rem)}
+footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  font-size:.8rem;color:var(--ink-soft)}
+/* motion is opt-in; base ships final states */
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important;animation:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="mast">
+    <span class="mark">SiteSmith</span>
+    <a class="quiet" href="#book">Book the 15-minute call</a>
+  </div>
+  <p class="cap">Websites, done for you · Santa Monica &amp; the Westside</p>
+</header>
+
+<div class="hero">
+  <p class="quote">&ldquo;[The client&rsquo;s own sentence will sit here. We never write these ourselves.]&rdquo;</p>
+  <p class="cap"><b class="bracket">[Name]</b> · <span class="bracket">[business], [neighborhood]</span>. The first words on this page belong to a client, not to us.</p>
+
+  <div class="bench">
+    <div class="scene" id="scene">
+      <img class="ground" src="assets/hero-workbench.jpg" alt=""
+           onerror="this.remove()"><!-- in-house asset: local FLUX (mflux flux2-klein-9b), 2026-07-23; falls back to the gradient ground if absent -->
+      <div class="scrim" aria-hidden="true"></div>
+      <div class="lamp" aria-hidden="true">
+        <svg width="150" height="104" viewBox="0 0 150 104" fill="none">
+          <line x1="75" y1="0" x2="75" y2="34" stroke="#1d2126" stroke-width="2.5"/>
+          <path d="M40 70 Q75 26 110 70 Z" fill="#2a2f35"/>
+          <path d="M40 70 Q75 26 110 70" stroke="#171b1f" stroke-width="2" fill="none"/>
+          <ellipse cx="75" cy="70" rx="35" ry="6" fill="#f4d491"/>
+          <circle cx="75" cy="66" r="7" fill="#ffe9b8"/>
+        </svg>
+      </div>
+      <button class="cord" id="cord" type="button" aria-pressed="false">
+        <span class="line" aria-hidden="true"></span>
+        <span class="knob" aria-hidden="true"></span>
+        <span class="say">Turn the lights on</span>
+      </button>
+
+      <div class="frame">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">yourbusiness.com</span></div>
+        <div class="mini" role="img" aria-label="Exhibit: the same storefront site shown dim and broken, then relit and rebuilt">
+          <div class="m-name">[Your business]</div>
+          <div class="m-tag">[What you do], on the Westside since [year]</div>
+          <div class="m-hero">
+            <svg viewBox="0 0 600 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="104" fill="#efdfbd"/>
+              <rect x="0" y="72" width="600" height="32" fill="#e3cd9f"/>
+              <g><!-- awning -->
+                <rect x="150" y="26" width="300" height="10" fill="#8a6a33"/>
+                <path d="M150 36 h25 a12 14 0 0 1 -25 0 Z M175 36 h25 a12 14 0 0 1 -25 0 Z M200 36 h25 a12 14 0 0 1 -25 0 Z M225 36 h25 a12 14 0 0 1 -25 0 Z M250 36 h25 a12 14 0 0 1 -25 0 Z M275 36 h25 a12 14 0 0 1 -25 0 Z M300 36 h25 a12 14 0 0 1 -25 0 Z M325 36 h25 a12 14 0 0 1 -25 0 Z M350 36 h25 a12 14 0 0 1 -25 0 Z M375 36 h25 a12 14 0 0 1 -25 0 Z M400 36 h25 a12 14 0 0 1 -25 0 Z M425 36 h25 a12 14 0 0 1 -25 0 Z" fill="#c9973f"/>
+              </g>
+              <rect x="185" y="50" width="90" height="34" rx="2" fill="#4d4636" opacity=".85"/>
+              <rect x="325" y="50" width="90" height="34" rx="2" fill="#4d4636" opacity=".85"/>
+              <rect x="292" y="46" width="16" height="38" fill="#6b5b3c"/>
+              <circle cx="520" cy="30" r="16" fill="#f7bf5e" opacity=".9"/>
+            </svg>
+          </div>
+          <div class="m-row">
+            <div class="m-copy" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="m-hours">OPEN<br>Tue–Sat 8–4<br>Sun 8–1</div>
+          </div>
+          <span class="m-btn">Call us</span>
+          <span class="m-broken">⚠ image failed to load</span>
+        </div>
+      </div>
+
+      <p class="cap2"><span><b>Exhibit 1.</b> One storefront site, before and after.</span><span>The switch works.</span></p>
+    </div>
+    <p class="cap">What we sell, performed: the dim, half-broken site a Westside business is stuck with — relit and rebuilt into the finished thing. <b>SiteSmith turns the lights on.</b></p>
+  </div>
+
+  <div class="hero-ask">
+    <a class="ask" href="#book">Book the 15-minute call</a>
+    <span class="aside">A 15-minute call, a single checklist, a finished site. Flat fee, quoted before work starts.</span>
+  </div>
+</div>
+
+<section id="work">
+  <h2>Scroll: a site assembles from its checklist.</h2>
+  <p class="lede">Every build starts from one ready-to-start checklist you fill once. As each item lands, a piece of the site does. Observed below on a real project.</p>
+
+  <div class="assembly">
+    <ul class="check" id="check">
+      <li data-part="p-name"><em>The name and the words.</em> One content handoff, consolidated.</li>
+      <li data-part="p-hero"><em>The photographs.</em> Yours, shot straight; no stock crowds.</li>
+      <li data-part="p-hours"><em>Hours, map, details.</em> The facts people actually search for.</li>
+      <li data-part="p-form"><em>The order form.</em> Wired, labeled, tested before launch.</li>
+    </ul>
+    <div class="a-frame">
+      <div class="frame" style="max-width:none;margin:0">
+        <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">sometimesourdough.com</span></div>
+        <div class="mini" style="min-height:288px">
+          <div class="p wait sd-name" data-p="p-name">Sometime Sourdough</div>
+          <div class="p wait sd-sub" data-p="p-name">Naturally leavened, baked some of the time</div>
+          <div class="p wait sd-hero" data-p="p-hero">
+            <svg viewBox="0 0 600 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="600" height="112" fill="#eedfc0"/>
+              <ellipse cx="300" cy="86" rx="150" ry="26" fill="#d9c294" opacity=".6"/>
+              <g><!-- the loaf -->
+                <ellipse cx="300" cy="66" rx="118" ry="42" fill="#c98b3f"/>
+                <ellipse cx="300" cy="60" rx="112" ry="38" fill="#d9a355"/>
+                <path d="M225 52 q75 -26 150 0" stroke="#f2dcae" stroke-width="7" fill="none" stroke-linecap="round"/>
+                <path d="M245 68 q55 -18 110 0" stroke="#f2dcae" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>
+                <ellipse cx="300" cy="44" rx="60" ry="10" fill="#f6ead0" opacity=".5"/>
+              </g>
+              <circle cx="92" cy="34" r="14" fill="#b9c49a" opacity=".8"/>
+              <circle cx="512" cy="80" r="10" fill="#b9c49a" opacity=".6"/>
+            </svg>
+          </div>
+          <div class="p wait sd-grid" data-p="p-hours">
+            <div class="m-copy" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="m-hours">BAKE DAYS<br>Sat 8–sold out<br>Sun 8–sold out</div>
+          </div>
+          <div class="p wait sd-form" data-p="p-form">
+            <span>Reserve a loaf for Saturday</span><b>Reserve</b>
+          </div>
+        </div>
+      </div>
+      <p class="cap"><b>Exhibit 2.</b> Sometime Sourdough, a family bakery. Portfolio project, launched July 2026; built from one checklist, shown assembling the way it was built.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Three flat fees. Quoted before work starts.</h2>
+  <p class="lede">No hourly meter, no surprise line items. Each tier caps pages, forms, and revision rounds in writing, so the price you accept is the price you pay.</p>
+  <fieldset class="speed">
+    <legend>Production schedule</legend>
+    <div class="opts">
+      <div><input type="radio" name="speed" id="speed-std" checked>
+        <label for="speed-std"><b>Standard</b>first draft in 5 business days</label></div>
+      <div><input type="radio" name="speed" id="speed-pri">
+        <label for="speed-pri"><b>Priority</b>first draft in 2 business days, front of the queue</label></div>
+    </div>
+    <p class="cap" style="max-width:60ch">Priority is a flat premium, quoted like everything else: +$400 on Launch, +$700 on Standard, priced with scope on Plus. Same pages, same revision rounds &mdash; the premium buys the schedule, not shortcuts.</p>
+  </fieldset>
+  <div class="tiers">
+    <div class="placard">
+      <div class="price"><span class="std-only">$1,500</span><span class="pri">$1,900</span></div>
+      <div class="name">Launch</div>
+      <p>A focused brochure site from content you provide. One page done properly beats five done loosely.</p>
+      <p class="cap">One revision round &middot; first draft in <span class="std-only">5</span><span class="pri">2</span> business days</p>
+    </div>
+    <div class="placard std">
+      <div class="price"><span class="std-only">$2,800</span><span class="pri">$3,500</span></div>
+      <div class="name">Standard</div>
+      <p>A larger site with bounded copywriting, a form or booking piece, and help getting listed where locals look.</p>
+      <p class="cap">Two revision rounds · most clients choose this</p>
+    </div>
+    <div class="placard">
+      <div class="price">$4,500+</div>
+      <div class="name">Plus</div>
+      <p>The Standard base plus separately scoped modules, each quoted in writing before it's built.</p>
+      <p class="cap">Scoped per module &middot; <span class="std-only">quoted in writing</span><span class="pri">priority quoted with scope</span></p>
+    </div>
+  </div>
+  <p class="cap" style="max-width:60ch">Half reserves your production slot; the rest is due on acceptance, before the site goes live. Monthly care afterward is optional and bounded, or take the runbook and keys, documented, no strings.</p>
+</section>
+
+<section class="process">
+  <h2>Your part is three appointments long.</h2>
+  <p>One kickoff call. One content handoff, complete, from one decision-maker. Consolidated approvals at draft and at launch. That's the whole ask; the rest is ours.</p>
+  <p>First complete draft lands within 5 business days of an accepted ready-to-start checklist (2 business days on a priority slot). When your inputs pause, the clock pauses with them, and restarts are scheduled honestly against capacity.</p>
+</section>
+
+<section class="close" id="book">
+  <h2>Fifteen minutes. Bring the name of your business.</h2>
+  <p class="lede">You leave the call with a recommended tier, a written quote, and the checklist. Whether you book us is up to you.</p>
+  <a class="ask" href="#">Book the 15-minute call <span class="bracket" style="color:#fff8">[booking link — owner picks the tool]</span></a>
+</section>
+
+</div>
+<footer>
+  <div class="wrap cols">
+    <span><b>SiteSmith</b> · Santa Monica, California · sitesmith.la</span>
+    <span>Flat-fee websites for Westside businesses. Every claim on this page is real or in [brackets].</span>
+  </div>
+</footer>
+
+<script>
+/* Progressive enhancement only: page is complete without any of this. */
+document.documentElement.classList.add('js');
+var scene=document.getElementById('scene'),cord=document.getElementById('cord');
+var say=cord.querySelector('.say');
+function setLit(on){
+  scene.classList.toggle('lit',on);
+  cord.setAttribute('aria-pressed',String(on));
+  say.textContent=on?'Turn them off again':'Turn the lights on';
+}
+/* ?state=lit / #lit: QA hook — load directly in the lit state */
+setLit(location.search.indexOf('state=lit')>-1||location.hash==='#lit');
+cord.addEventListener('click',function(){setLit(!scene.classList.contains('lit'));});
+/* Exhibit 2: checklist items check themselves off as they scroll into view;
+   each one's part arrives in the frame. Reduced motion / no IO: everything shown. */
+var items=[].slice.call(document.querySelectorAll('#check li'));
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function arrive(li){
+  li.classList.add('done');
+  var key=li.getAttribute('data-part');
+  [].forEach.call(document.querySelectorAll('[data-p="'+key+'"]'),function(el){
+    el.classList.add('arrived');
+  });
+}
+if(reduce||!('IntersectionObserver' in window)){
+  items.forEach(arrive);
+}else{
+  /* an item checks off when it crosses the upper 60% of the viewport,
+     so each piece arrives as you actually pass its line */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){arrive(e.target);io.unobserve(e.target);}
+    });
+  },{threshold:0,rootMargin:'0px 0px -40% 0px'});
+  items.forEach(function(li){io.observe(li);});
+}
+</script>
+</body>
+</html>
