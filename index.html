@@ -11,7 +11,7 @@
 <meta property="og:title" content="SiteSmith — Done-for-you websites for local businesses">
 <meta property="og:description" content="Flat-fee tiers, a defined process, and a first complete draft within 5 business days of your ready-to-start checklist. Los Angeles.">
 <meta property="og:url" content="https://sitesmith.la/">
-<meta property="og:image" content="https://sitesmith.la/assets/hero-workbench.png">
+<meta property="og:image" content="https://sitesmith.la/assets/hero-storefront.png">
 <meta property="og:image:width" content="1344">
 <meta property="og:image:height" content="768">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,7 +24,7 @@
   "url": "https://sitesmith.la/",
   "description": "Done-for-you websites for local businesses on a flat-fee, defined-scope process.",
   "areaServed": "Los Angeles, CA",
-  "image": "https://sitesmith.la/assets/hero-workbench.png"
+  "image": "https://sitesmith.la/assets/hero-storefront.png"
 }
 </script>
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -69,20 +69,20 @@ header .cap{margin-top:.7rem}
 .scene{position:relative;background:linear-gradient(180deg,#eef1f4,#e7ebef);
   border:1px solid var(--rule);padding:clamp(1.2rem,4vw,3rem) clamp(1rem,5vw,3.4rem) clamp(1.6rem,4vw,2.6rem);
   overflow:hidden;border-radius:2px}
-/* the treated hero: an in-house photograph of the workbench itself (generated locally,
-   mflux FLUX.2 klein-9B, 2026-07-23 — no stock, no external license). Two grades of
-   ONE asset: cold and dim before, warm daylight after. */
+/* the treated hero: an in-house storefront façade at blue hour, with the browser frame
+   seated in its dark display recess. Two grades of ONE asset: cold and shut before,
+   mostly neutral with the existing interior warmth revealed after. */
 .ground{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
-  filter:saturate(1.05) contrast(1.02) sepia(.12) brightness(1.0);
+  filter:saturate(1.12) contrast(1.02) sepia(.08) brightness(1.04);
   transition:filter .7s var(--ease-settle)}
-.js .scene:not(.lit) .ground{filter:grayscale(.55) brightness(.55) contrast(.98) saturate(.6)}
+.js .scene:not(.lit) .ground{filter:grayscale(.6) brightness(.62) contrast(1.06) saturate(.5)}
 .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(180deg,rgba(243,246,248,.42),rgba(243,246,248,.06) 38%,rgba(240,243,246,.35));
   transition:background .65s var(--ease-settle)}
-.scene.lit .scrim{background:linear-gradient(180deg,rgba(250,246,233,.34),rgba(250,246,233,.04) 38%,rgba(248,242,226,.3))}
+.scene.lit .scrim{background:linear-gradient(180deg,rgba(250,246,233,.34),rgba(250,246,233,.02) 38%,rgba(248,242,226,.3))}
 .scene::before{ /* the warm light itself — swept across on lit */
   content:"";position:absolute;inset:-40% -20%;pointer-events:none;z-index:3;
-  background:radial-gradient(58% 68% at 50% 12%,rgba(252,214,140,.85),rgba(252,214,140,.28) 45%,rgba(252,214,140,0) 72%);
+  background:radial-gradient(34% 46% at 50% 16%,rgba(252,214,140,.75),rgba(252,214,140,.22) 48%,rgba(252,214,140,0) 70%);
   opacity:0;transform:translateX(-34%);transition:opacity .3s var(--ease-settle),transform 1.6s var(--ease-settle)}
 .scene.lit::before{opacity:1;transform:translateX(0)}
 .scene::after{ /* grain so the studio reads tactile, not plastic */
@@ -116,8 +116,8 @@ html.js .cord{display:block}
   .cord .say{margin-top:0;white-space:normal}
 }
 /* device frame (device-bezel ground: sites shown as evidence, in frames) */
-.frame{position:relative;z-index:2;background:#fff;border:1px solid #c3c9cf;
-  border-radius:6px;box-shadow:0 1px 2px rgba(29,33,38,.10),0 6px 18px rgba(29,33,38,.08);
+.frame{position:relative;z-index:2;background:#fff;border:1px solid #2a2f35;
+  border-radius:6px;box-shadow:0 0 0 5px rgba(16,20,24,.62),0 1px 2px rgba(29,33,38,.18);
   max-width:640px;margin:34px auto 0;overflow:hidden}
 .frame .chrome{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;
   border-bottom:1px solid #e3e7ea;background:#f6f8f9}
@@ -300,8 +300,8 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 
   <div class="bench">
     <div class="scene" id="scene">
-      <img class="ground" src="assets/hero-workbench.png" alt=""
-           onerror="this.remove()"><!-- in-house PNG asset: local FLUX (mflux flux2-klein-9b), 2026-07-23; falls back to the gradient ground if absent -->
+      <img class="ground" src="assets/hero-storefront.png" alt=""
+           onerror="this.remove()"><!-- in-house PNG asset: local FLUX (mflux flux2-klein-9b), seed 5443725, 2026-07-24; falls back to the gradient ground if absent -->
       <div class="scrim" aria-hidden="true"></div>
       <div class="lamp" aria-hidden="true">
         <svg width="150" height="104" viewBox="0 0 150 104" fill="none">
