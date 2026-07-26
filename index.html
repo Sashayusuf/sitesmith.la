@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SiteSmith — Done-for-you websites for local businesses</title>
+<title>SiteSmith: Done-for-you websites for local businesses</title>
 <meta name="description" content="Done-for-you websites for local businesses. Flat-fee tiers, a defined process, and a first complete draft within 5 business days of your ready-to-start checklist. Priority production available. Los Angeles.">
 <link rel="canonical" href="https://sitesmith.la/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SiteSmith">
-<meta property="og:title" content="SiteSmith — Done-for-you websites for local businesses">
+<meta property="og:title" content="SiteSmith: Done-for-you websites for local businesses">
 <meta property="og:description" content="Flat-fee tiers, a defined process, and a first complete draft within 5 business days of your ready-to-start checklist. Los Angeles.">
 <meta property="og:url" content="https://sitesmith.la/">
 <meta property="og:image" content="https://sitesmith.la/assets/hero-storefront.png">
@@ -28,18 +28,21 @@
 }
 </script>
 <link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,501,700&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=gambetta@400,500,501,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-/* ============ Lights On — cool-light studio, amber light as the only accent ============
+/* ============ The Storefront Window: the website rebuild is the signature ============
    Register: caption-under-rule (labels sit UNDER a hairline rule, museum-placard style).
-   Voice: documentarian. Rhetoric: borrowed voice. Two families: Gambetta + Public Sans. */
+   Voice: documentarian. Rhetoric: borrowed voice. Two families: Gambetta + Public Sans.
+   (Arial appears ONLY inside the before-state specimen. It IS the demonstration.) */
 :root{
   --paper:#f5f7f9; --panel:#fdfefe; --ink:#1d2126; --ink-soft:#4c525a;
   --rule:#d7dce1; --amber:#c9861b; --amber-deep:#a86c10; --lit:#fdf3dd;
-  --ease-settle:cubic-bezier(0.23,1,0.32,1);
+  --ease-pull:cubic-bezier(.2,.72,.2,1);
+  --ease-plan:cubic-bezier(.65,0,.18,1);
+  --ease-land:cubic-bezier(.18,.82,.24,1);
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -69,27 +72,23 @@ header .cap{margin-top:.7rem}
 .scene{position:relative;background:linear-gradient(180deg,#eef1f4,#e7ebef);
   border:1px solid var(--rule);padding:clamp(1.2rem,4vw,3rem) clamp(1rem,5vw,3.4rem) clamp(1.6rem,4vw,2.6rem);
   overflow:hidden;border-radius:2px}
-/* the treated hero: an in-house storefront façade at blue hour, with the browser frame
-   seated in its dark display recess. Two grades of ONE asset: cold and shut before,
-   mostly neutral with the existing interior warmth revealed after. */
+/* The façade holds still while the site is rebuilt. The cold and warm grades are
+   opacity layers; the light is a closing confirmation, never the leading action. */
 .ground{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
-  filter:saturate(1.12) contrast(1.02) sepia(.08) brightness(1.04);
-  transition:filter .7s var(--ease-settle)}
-.js .scene:not(.lit) .ground{filter:grayscale(.6) brightness(.62) contrast(1.06) saturate(.5)}
+  filter:saturate(1.04) contrast(1.02) brightness(.9)}
 .scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(243,246,248,.42),rgba(243,246,248,.06) 38%,rgba(240,243,246,.35));
-  transition:background .65s var(--ease-settle)}
-.scene.lit .scrim{background:linear-gradient(180deg,rgba(250,246,233,.34),rgba(250,246,233,.02) 38%,rgba(248,242,226,.3))}
-.scene::before{ /* the warm light itself — swept across on lit */
-  content:"";position:absolute;inset:-40% -20%;pointer-events:none;z-index:3;
-  background:radial-gradient(34% 46% at 50% 16%,rgba(252,214,140,.75),rgba(252,214,140,.22) 48%,rgba(252,214,140,0) 70%);
-  opacity:0;transform:translateX(-34%);transition:opacity .3s var(--ease-settle),transform 1.6s var(--ease-settle)}
-.scene.lit::before{opacity:1;transform:translateX(0)}
-.scene::after{ /* grain so the studio reads tactile, not plastic */
-  content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.05;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
-.scene.lit{background:linear-gradient(180deg,#f6f1e4,#efe6d2)}
-.scene{transition:background .65s var(--ease-settle)}
+  background:linear-gradient(180deg,rgba(214,225,237,.48),rgba(202,214,228,.08) 42%,rgba(202,214,228,.36));
+  opacity:.48;transition:opacity .24s var(--ease-land)}
+.scene.lit .scrim{opacity:.18;transition-duration:.6s;transition-delay:2.4s}
+.scene::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:
+    radial-gradient(24% 34% at 50% 4%,rgba(255,225,161,.88),rgba(252,214,140,.28) 42%,rgba(252,214,140,0) 74%),
+    radial-gradient(38% 48% at 50% 56%,rgba(252,214,140,.55),rgba(252,214,140,.2) 46%,rgba(252,214,140,0) 76%);
+  opacity:0;transform:translateY(-2%);
+  transition:opacity .24s var(--ease-land),transform .24s var(--ease-land)}
+.scene.lit::before{opacity:1;transform:translateY(0);
+  transition-duration:.6s;transition-delay:2.4s}
 /* the lamp + pull cord */
 .lamp{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5;height:104px;width:150px}
 .lamp svg{display:block}
@@ -97,14 +96,15 @@ header .cap{margin-top:.7rem}
   background:none;border:none;cursor:pointer;padding:0;font:inherit;text-align:center}
 html.js .cord{display:block}
 .cord .line{display:block;width:2px;height:46px;background:var(--ink);margin:0 auto;
-  transition:height .18s var(--ease-settle)}
+  transition:transform .14s var(--ease-pull);transform-origin:50% 0}
 .cord .knob{display:block;width:13px;height:13px;border-radius:50%;
   background:var(--amber);border:2px solid var(--amber-deep);margin:0 auto}
-.cord .say{display:block;margin-top:.45rem;font-size:.78rem;color:var(--ink-soft);
-  white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-.cord:active .line{height:54px}
+.cord .say{display:block;position:absolute;top:-12px;left:20px;margin:0;font-size:.78rem;color:var(--ink);
+  white-space:nowrap;background:rgba(250,251,252,.94);border:1px solid #b9c1c8;
+  border-radius:3px;padding:.22rem .55rem;box-shadow:0 1px 3px rgba(20,24,28,.18)}
+.cord:active .line{transform:scaleY(1.16)}
 .cord:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-/* narrow screens: the hanging cord's fixed offset collides with the frame —
+/* On narrow screens, the hanging cord's fixed offset collides with the frame.
    swap to a compact in-flow switch pill above the frame */
 @media(max-width:600px){
   .lamp{display:none}
@@ -113,67 +113,91 @@ html.js .cord{display:block}
     border:1px solid var(--rule);border-radius:999px;
     background:rgba(253,254,254,.92);z-index:6}
   .cord .line{display:none}
-  .cord .say{margin-top:0;white-space:normal}
+  .cord .say{position:static;margin-top:0;white-space:normal}
 }
 /* device frame (device-bezel ground: sites shown as evidence, in frames) */
-.frame{position:relative;z-index:2;background:#fff;border:1px solid #2a2f35;
-  border-radius:6px;box-shadow:0 0 0 5px rgba(16,20,24,.62),0 1px 2px rgba(29,33,38,.18);
+.frame{position:relative;z-index:2;background:#fff;border:2px solid #171b1f;
+  border-radius:6px;box-shadow:0 0 0 4px #171b1f;
   max-width:640px;margin:34px auto 0;overflow:hidden}
 .frame .chrome{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;
   border-bottom:1px solid #e3e7ea;background:#f6f8f9}
 .frame .chrome i{width:7px;height:7px;border-radius:50%;background:#d3d8dc;display:block}
 .frame .chrome .url{margin-left:8px;font-size:.62rem;color:#9aa1a8;background:#eef1f3;
   border-radius:3px;padding:2px 8px;flex:1;max-width:250px;white-space:nowrap;overflow:hidden}
-/* the mini site inside — two states, one markup */
-.mini{position:relative;padding:18px 20px 20px;min-height:274px;
-  transition:background .65s var(--ease-settle)}
-.mini > *{transition:opacity .65s var(--ease-settle),transform .65s var(--ease-settle),
-  filter .65s var(--ease-settle),background-color .65s var(--ease-settle),
-  color .65s var(--ease-settle),border-radius .65s var(--ease-settle),
-  width .65s var(--ease-settle)}
-/* AFTER (default, so the page is complete without JS) */
-.mini{background:#fbf6ec}
-.m-name{font-family:Gambetta,serif;font-weight:700;font-size:1.28rem;color:#3a3227}
-.m-tag{font-size:.68rem;color:#8b7c62;margin-top:2px}
-.m-hero{margin-top:12px;height:104px;border-radius:4px;overflow:hidden;position:relative;
-  background:linear-gradient(180deg,#f3e3c3,#e8d3a8)}
-.m-hero svg{position:absolute;inset:0;width:100%;height:100%}
-.m-row{display:flex;gap:14px;margin-top:12px;align-items:flex-start}
-.m-hours{font-size:.62rem;line-height:1.7;color:#6d604a;border-left:2px solid #d9c495;
-  padding-left:8px}
-.m-copy{flex:1}
-.m-copy i{display:block;height:6px;border-radius:3px;background:#e2d2ac;margin:6px 0}
-.m-copy i:nth-child(1){width:88%}.m-copy i:nth-child(2){width:70%}.m-copy i:nth-child(3){width:78%}
-.m-btn{display:inline-block;margin-top:10px;background:#b07f2c;color:#fff;font-size:.66rem;
-  font-weight:600;border-radius:3px;padding:5px 12px}
-.m-broken{position:absolute;inset:auto 16px 14px auto;font-size:.6rem;color:#b9542e;
-  opacity:0;transform:rotate(0deg)}
-/* BEFORE (applied while .scene is UNlit and JS is on) */
-.js .scene:not(.lit) .mini{background:#e7e9eb}
-.js .scene:not(.lit) .mini > *{filter:grayscale(1)}
-.js .scene:not(.lit) .m-name{font-family:"Public Sans",sans-serif;font-weight:600;
-  font-size:1rem;letter-spacing:.06em;color:#6a7076;transform:translateX(24%)}
-.js .scene:not(.lit) .m-tag{opacity:0}
-.js .scene:not(.lit) .m-hero{background:repeating-linear-gradient(45deg,#dcdfe2 0 12px,#d2d6d9 12px 24px)}
-.js .scene:not(.lit) .m-hero svg{opacity:0}
-.js .scene:not(.lit) .m-copy i{background:#c9cdd1;border-radius:0}
-.js .scene:not(.lit) .m-copy i:nth-child(1){width:99%}
-.js .scene:not(.lit) .m-copy i:nth-child(2){width:99%}
-.js .scene:not(.lit) .m-copy i:nth-child(3){width:52%;transform:translateY(8px)}
-.js .scene:not(.lit) .m-hours{opacity:.25;transform:translateY(10px)}
-.js .scene:not(.lit) .m-btn{background:#a4abb1;border-radius:0;transform:translateY(6px) rotate(-1.2deg)}
-.js .scene:not(.lit) .m-broken{opacity:1;transform:rotate(-2deg)}
+/* Mini-site states are separate compositions so the revamp changes geometry,
+   typography, and color at a glance. Base is AFTER for no-JS. */
+.mini-stage{position:relative;min-height:286px;overflow:hidden;background:#fbf6ec}
+.dated,.modern{position:absolute;inset:0}
+.dated{display:none;background:#d7e8ff;padding:10px 12px;color:#15155c;
+  font-family:Arial,sans-serif;text-align:center;z-index:2;opacity:1;
+  transition:opacity .18s var(--ease-pull) .15s}
+.js .dated{display:block}
+.scene.lit .dated{opacity:0;pointer-events:none;transition-duration:.2s;transition-delay:.58s}
+.dated-shell{width:82%;height:100%;margin:0 auto;background:#fff8ca;border:3px ridge #7a54a8;
+  padding:6px}
+.dated-title{font-size:17px;font-weight:bold;color:#b40000;background:#ffe500;
+  border:1px solid #e04f00;padding:2px}
+@media(max-width:600px){
+  .frame{margin-top:18px}
+  .dated-shell{width:94%}
+  .dated-title{font-size:15px}
+}
+.dated-marquee{font-size:9px;color:#0042bd;margin:5px 0;text-decoration:underline}
+.dated-grid{display:grid;grid-template-columns:88px 1fr;gap:6px;text-align:left}
+.dated-nav{background:#a9db73;border:1px solid #137515;padding:5px}
+.dated-nav span{display:block;font-size:9px;line-height:1.75;color:#37009b;
+  text-decoration:underline;font-weight:bold}
+.dated-main{border:1px dashed #ef3c85;padding:5px;background:#fff}
+.dated-broken{height:72px;border:1px solid #888;background:#eee;color:#b00000;
+  font-size:9px;display:flex;align-items:center;justify-content:center;text-align:center}
+.dated-copy{font-size:9px;line-height:1.2;margin-top:5px;color:#111}
+.dated-button{display:inline-block;margin-top:6px;padding:4px 10px;border:2px outset #eee;
+  background:linear-gradient(#fff,#9a9a9a);color:#001a74;font:bold 10px Arial,sans-serif}
+.dated-foot{font-size:8px;color:#762270;margin-top:5px;text-decoration:underline}
+.dated-piece{transition:transform .42s var(--ease-land),opacity .42s var(--ease-land);
+  transform-origin:50% 100%}
+.scene.lit .dated-piece{opacity:0;transform:translateY(78px) rotate(4deg);
+  transition-duration:.34s;transition-timing-function:var(--ease-pull)}
+.scene.lit .dated-piece:nth-child(2){transition-delay:.1s;transform:translate(-20px,90px) rotate(-7deg)}
+.scene.lit .dated-piece:nth-child(3){transition-delay:.2s;transform:translate(24px,100px) rotate(8deg)}
+.scene.lit .dated-piece:nth-child(4){transition-delay:.3s}
+
+.modern{display:grid;grid-template-columns:1.18fr .82fr;background:#f8f0df;color:#342b20;z-index:1}
+.modern-copy{padding:24px 20px 18px;display:flex;flex-direction:column;justify-content:center}
+.modern-kicker{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8a6530}
+.modern-name{font-family:Gambetta,serif;font-size:29px;line-height:.95;font-weight:700;
+  margin-top:7px;max-width:8ch}
+.modern-text{font-size:10px;line-height:1.5;color:#675943;margin-top:10px;max-width:28ch}
+.modern-button{align-self:flex-start;margin-top:14px;background:#9d6e24;color:#fff;
+  font-size:9px;font-weight:600;padding:7px 12px;border-radius:2px}
+.modern-visual{position:relative;overflow:hidden;background:#d7b873;
+  clip-path:inset(0 0 0 0)}
+.modern-visual svg{position:absolute;inset:0;width:100%;height:100%}
+.modern-hours{position:absolute;right:10px;bottom:10px;background:#fffaf0;
+  padding:7px 9px;font-size:8px;line-height:1.45;color:#5d4b32}
+.modern .skeleton,.modern .finish{transition-property:transform,opacity,clip-path}
+.modern .skeleton{transition-duration:.2s;transition-timing-function:var(--ease-pull)}
+.modern .finish{transition-duration:.18s;transition-timing-function:var(--ease-pull)}
+.js .scene:not(.lit) .modern .skeleton{opacity:0;transform:translateY(24px);
+  clip-path:inset(0 0 100% 0)}
+.js .scene:not(.lit) .modern .finish{opacity:0;transform:translateY(12px)}
+.scene.lit .modern .skeleton{opacity:1;transform:none;clip-path:inset(0);
+  transition-duration:.48s;transition-timing-function:var(--ease-plan);transition-delay:.66s}
+.scene.lit .modern .modern-visual{transition-delay:.82s}
+.scene.lit .modern .finish{opacity:1;transform:none;transition-duration:.42s;
+  transition-timing-function:var(--ease-land);transition-delay:1.3s}
+.scene.lit .modern .modern-text{transition-delay:1.44s}
+.scene.lit .modern .modern-button,.scene.lit .modern .modern-hours{transition-delay:1.6s}
 .scene .cap2{position:relative;z-index:2;max-width:640px;margin:1rem auto 0;
   border-top:1px solid #b9c1c8;padding:.5rem .7rem .55rem;
   font-size:.78rem;color:#33383f;display:flex;justify-content:space-between;gap:1rem;
   background:rgba(250,251,252,.82);border-radius:0 0 3px 3px;
   backdrop-filter:blur(4px)}
-.scene.lit .cap2{border-top-color:#cdb984;background:rgba(252,249,240,.82)}
 /* single ask */
 .ask{display:inline-block;background:var(--amber);color:#fff;font-weight:600;
   padding:.8rem 1.5rem;border-radius:4px;text-decoration:none;font-size:.95rem;
   box-shadow:0 1px 2px rgba(168,108,16,.35),0 4px 12px rgba(168,108,16,.22);
-  transition:transform .14s var(--ease-settle),box-shadow .14s var(--ease-settle)}
+  transition:transform .14s var(--ease-pull)}
 .ask:hover{transform:translateY(-1px);box-shadow:0 2px 3px rgba(168,108,16,.35),0 8px 20px rgba(168,108,16,.25)}
 .ask:active{transform:translateY(0) scale(.98)}
 .ask:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -183,8 +207,10 @@ html.js .cord{display:block}
 section{padding:clamp(3rem,9vh,5.5rem) 0 0}
 h2{font-family:Gambetta,serif;font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem);
   line-height:1.25;max-width:24ch}
+.pricing-heading{font-family:"Public Sans",sans-serif;font-size:.8rem;font-weight:600;
+  line-height:1.6;max-width:60ch}
 .lede{margin-top:.8rem;color:var(--ink-soft);max-width:52ch}
-/* exhibit 2 — assembly on scroll */
+/* exhibit 2: assembly on scroll */
 .assembly{display:grid;grid-template-columns:minmax(220px,.9fr) 1.4fr;gap:clamp(1.5rem,4vw,3.5rem);
   margin-top:2.4rem;align-items:start}
 @media(max-width:760px){
@@ -197,26 +223,54 @@ h2{font-family:Gambetta,serif;font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem)
 /* desktop: the checklist runs down a long runway so the frame assembles
    piece by piece as you scroll past each item (the frame stays sticky) */
 @media(min-width:761px){
-  .check li+li{margin-top:18vh}
-  .check{padding-bottom:10vh}
+  .check li+li{margin-top:14vh}
+  .check{padding-bottom:8vh}
 }
 .check li{border-top:1px solid var(--rule);padding:.8rem 0 .8rem 2rem;position:relative;
   color:var(--ink-soft);font-size:.92rem}
 .check li em{font-style:normal;color:var(--ink);font-weight:600}
 .check li::before{content:"";position:absolute;left:0;top:.95rem;width:15px;height:15px;
-  border:1.5px solid #b8bfc6;border-radius:3px;background:#fff;
-  transition:background-color .5s var(--ease-settle),border-color .5s var(--ease-settle)}
+  border:1.5px solid #b8bfc6;border-radius:3px;background:#fff}
 .check li::after{content:"";position:absolute;left:3px;top:1.12rem;width:9px;height:5px;
   border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) scale(0);
-  transition:transform .3s var(--ease-settle) .18s}
+  transition:transform .26s var(--ease-pull) .12s}
 .check li.done::before{background:var(--amber);border-color:var(--amber-deep)}
 .check li.done::after{transform:rotate(-45deg) scale(1)}
 .a-frame{position:sticky;top:2rem}
+.mini{position:relative;padding:18px 20px 20px;min-height:274px;background:#fbf6ec}
 .a-frame .mini{background:#fdf9f1;min-height:288px}
-/* parts arrive as checklist items check off */
-.p{opacity:1;transform:none;transition:opacity .7s var(--ease-settle),transform .7s var(--ease-settle)}
-.js .p.wait{opacity:0;transform:translateY(18px)}
-.js .p.wait.arrived{opacity:1;transform:none}
+/* A legible plan register remains before installation; each finished plane
+   lands directly over its own drafting outline. */
+.assembly-plan{display:none}
+.js .assembly-plan{display:block;position:absolute;inset:18px 20px 20px;
+  pointer-events:none;color:rgba(75,63,43,.56)}
+.plan-piece{position:absolute;border:1px dashed rgba(75,63,43,.32);border-radius:3px;
+  transition:opacity .2s ease}
+.plan-name{left:0;top:0;width:43%;height:17px}
+.plan-sub{left:0;top:24px;width:58%;height:9px}
+.plan-hero{left:0;right:0;top:45px;height:112px}
+.plan-hours{left:0;top:169px;width:62%;height:42px}
+.plan-form{left:0;right:0;top:221px;height:25px}
+.plan-note{position:absolute;right:0;bottom:-12px;width:46%;padding-top:4px;
+  border-top:1px solid rgba(75,63,43,.38);font-size:.55rem;line-height:1.2;
+  letter-spacing:.08em;text-transform:uppercase;text-align:right}
+.mini:has([data-p="p-name"].arrived) .plan-name,
+.mini:has([data-p="p-name"].arrived) .plan-sub,
+.mini:has([data-p="p-hero"].arrived) .plan-hero,
+.mini:has([data-p="p-hours"].arrived) .plan-hours,
+.mini:has([data-p="p-form"].arrived) .plan-form{opacity:0}
+.a-frame .mini>.p{position:relative;z-index:1}
+/* Each checklist part installs as a layout plane: first exposed by the plan wipe,
+   then seated in the frame with the landing curve. The frame chrome stays still. */
+.p{transform:none;clip-path:inset(0);
+  transition:clip-path .34s var(--ease-plan),transform .42s var(--ease-land) .18s}
+.js .p.wait{transform:translateX(-18px);clip-path:inset(0 100% 0 0)}
+.js .p.wait.arrived{transform:none;clip-path:inset(0)}
+.m-copy{flex:1}
+.m-copy i{display:block;height:6px;border-radius:3px;background:#e2d2ac;margin:6px 0}
+.m-copy i:nth-child(1){width:88%}.m-copy i:nth-child(2){width:70%}.m-copy i:nth-child(3){width:78%}
+.m-hours{font-size:.62rem;line-height:1.7;color:#6d604a;border-left:2px solid #d9c495;
+  padding-left:8px}
 .sd-name{font-family:Gambetta,serif;font-weight:700;font-size:1.3rem;color:#443a2a}
 .sd-sub{font-size:.66rem;color:#93815f;margin-top:2px}
 .sd-hero{margin-top:12px;height:112px;border-radius:4px;position:relative;overflow:hidden;
@@ -234,17 +288,8 @@ h2{font-family:Gambetta,serif;font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem)
 @media(max-width:760px){.tiers{grid-template-columns:1fr}}
 .placard{background:var(--panel);border:1px solid var(--rule);border-radius:2px;
   padding:1.5rem 1.4rem 1.2rem;display:flex;flex-direction:column;min-height:238px}
-/* the lamp follows the page: it hangs over the tier we'd point you to */
-.placard.std{border-color:#d9c08a;position:relative;
-  background:
-    radial-gradient(90% 70% at 50% -8%, #fdf0d2 0%, rgba(253,240,210,0) 62%),
-    #fefaf1}
-.placard.std::before{content:"";position:absolute;top:-30px;left:50%;width:2px;height:22px;
-  background:var(--ink);transform:translateX(-50%)}
-.placard.std::after{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%);
-  width:26px;height:11px;background:#2a2f35;
-  clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:2px}
-.tiers{padding-top:30px;margin-top:.4rem}
+.placard.std{border-color:#9fa4a8;position:relative;background:#f7f5ef}
+.placard.std .price,.placard.std .name{color:#222b32}
 .placard .price{font-family:Gambetta,serif;font-weight:700;font-size:2rem}
 .placard .name{font-size:.85rem;font-weight:600;margin-top:.1rem}
 .placard p{font-size:.85rem;color:var(--ink-soft);margin-top:.7rem;flex:1}
@@ -256,7 +301,7 @@ h2{font-family:Gambetta,serif;font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem)
 .speed input{position:absolute;opacity:0;pointer-events:none}
 .speed label{display:block;border:1px solid var(--rule);background:var(--panel);
   border-radius:2px;padding:.6rem 1.1rem;font-size:.85rem;color:var(--ink-soft);
-  cursor:pointer;transition:background .3s var(--ease-settle),border-color .3s var(--ease-settle)}
+  cursor:pointer}
 .speed label b{display:block;font-weight:600;color:var(--ink)}
 .speed input:checked+label{border-color:#d9c08a;
   background:radial-gradient(90% 70% at 50% -8%, #fdf0d2 0%, rgba(253,240,210,0) 62%),#fefaf1;
@@ -267,6 +312,7 @@ h2{font-family:Gambetta,serif;font-weight:500;font-size:clamp(1.5rem,2.6vw,2rem)
 #pricing:has(#speed-pri:checked) .std-only{display:none}
 /* process + closing */
 .process p{max-width:56ch;color:var(--ink-soft)}
+.process .cap+h2{margin-top:.8rem}
 .process p+p{margin-top:.9rem}
 .close{padding-bottom:clamp(3rem,8vh,5rem);position:relative}
 .close::before{ /* the same warm light, resting on the closing ask */
@@ -291,12 +337,12 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
     <span class="mark">SiteSmith</span>
     <a class="quiet" href="#book">Book the 15-minute call</a>
   </div>
-  <p class="cap">Websites, done for you · Santa Monica &amp; the Westside</p>
+  <p class="cap">Websites, done for you in Santa Monica and the Westside</p>
 </header>
 
 <div class="hero">
   <h1 class="hero-title">Done-for-you websites for Westside businesses.</h1>
-  <p class="hero-lede">You run the business. We build, write, and launch the site — a flat fee quoted before work starts, a first draft in days, your part three appointments long.</p>
+  <p class="hero-lede">You run the business. We build, write, and launch the site. The first complete draft arrives within 5 business days of your ready-to-start checklist, and your part is three appointments long.</p>
 
   <div class="bench">
     <div class="scene" id="scene">
@@ -315,45 +361,62 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
       <button class="cord" id="cord" type="button" aria-pressed="false">
         <span class="line" aria-hidden="true"></span>
         <span class="knob" aria-hidden="true"></span>
-        <span class="say">Turn the lights on</span>
+        <span class="say">Pull to watch the rebuild</span>
       </button>
 
       <div class="frame">
         <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">yourbusiness.com</span></div>
-        <div class="mini">
-          <div class="m-name">Your business, here</div>
-          <div class="m-tag">What you do, where you do it — on the Westside</div>
-          <div class="m-hero">
-            <svg viewBox="0 0 600 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="600" height="104" fill="#efdfbd"/>
-              <rect x="0" y="72" width="600" height="32" fill="#e3cd9f"/>
-              <g><!-- awning -->
-                <rect x="150" y="26" width="300" height="10" fill="#8a6a33"/>
-                <path d="M150 36 h25 a12 14 0 0 1 -25 0 Z M175 36 h25 a12 14 0 0 1 -25 0 Z M200 36 h25 a12 14 0 0 1 -25 0 Z M225 36 h25 a12 14 0 0 1 -25 0 Z M250 36 h25 a12 14 0 0 1 -25 0 Z M275 36 h25 a12 14 0 0 1 -25 0 Z M300 36 h25 a12 14 0 0 1 -25 0 Z M325 36 h25 a12 14 0 0 1 -25 0 Z M350 36 h25 a12 14 0 0 1 -25 0 Z M375 36 h25 a12 14 0 0 1 -25 0 Z M400 36 h25 a12 14 0 0 1 -25 0 Z M425 36 h25 a12 14 0 0 1 -25 0 Z" fill="#c9973f"/>
-              </g>
-              <rect x="185" y="50" width="90" height="34" rx="2" fill="#4d4636" opacity=".85"/>
-              <rect x="325" y="50" width="90" height="34" rx="2" fill="#4d4636" opacity=".85"/>
-              <rect x="292" y="46" width="16" height="38" fill="#6b5b3c"/>
-              <circle cx="520" cy="30" r="16" fill="#f7bf5e" opacity=".9"/>
-            </svg>
+        <div class="mini-stage">
+          <div class="dated" aria-hidden="true">
+            <div class="dated-shell">
+              <div class="dated-title dated-piece">WELCOME TO OUR HOMEPAGE!!!</div>
+              <div class="dated-marquee dated-piece">Serving the Westside · Please bookmark this page · Best viewed at 1024 × 768</div>
+              <div class="dated-grid dated-piece">
+                <nav class="dated-nav">
+                  <span>HOME</span><span>ABOUT US</span><span>SERVICES</span>
+                  <span>PHOTO GALLERY</span><span>CONTACT</span>
+                </nav>
+                <div class="dated-main">
+                  <div class="dated-broken">× image failed to load</div>
+                  <p class="dated-copy">Thank you for visiting our website. We are your local neighborhood business. Click the links for more information.</p>
+                  <span class="dated-button">CLICK HERE TO CALL</span>
+                </div>
+              </div>
+              <div class="dated-foot dated-piece">site map | links | e-mail the webmaster</div>
+            </div>
           </div>
-          <div class="m-row">
-            <div class="m-copy" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="m-hours">OPEN<br>Tue–Sat 8–4<br>Sun 8–1</div>
+          <div class="modern">
+            <div class="modern-copy skeleton">
+              <div class="modern-kicker finish">Neighborhood shop · Westside</div>
+              <div class="modern-name finish">Your business, clearly.</div>
+              <p class="modern-text finish">What you do, where to find you, and the next useful step. Easy to read on any screen.</p>
+              <span class="modern-button finish">Call the shop</span>
+            </div>
+            <div class="modern-visual skeleton">
+              <svg class="finish" viewBox="0 0 260 286" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="260" height="286" fill="#d8bd83"/>
+                <rect y="194" width="260" height="92" fill="#b99250"/>
+                <rect x="30" y="70" width="200" height="22" fill="#6e5025"/>
+                <path d="M30 92h40c0 18-10 25-20 25s-20-7-20-25Zm40 0h40c0 18-10 25-20 25s-20-7-20-25Zm40 0h40c0 18-10 25-20 25s-20-7-20-25Zm40 0h40c0 18-10 25-20 25s-20-7-20-25Zm40 0h40c0 18-10 25-20 25s-20-7-20-25Z" fill="#f2d28d"/>
+                <rect x="48" y="118" width="67" height="76" fill="#4f4737"/>
+                <rect x="145" y="118" width="67" height="76" fill="#4f4737"/>
+                <rect x="121" y="111" width="20" height="83" fill="#80612e"/>
+                <circle cx="200" cy="40" r="18" fill="#f4cd72"/>
+              </svg>
+              <div class="modern-hours finish">OPEN<br>Tue–Sat 8–4<br>Sun 8–1</div>
+            </div>
           </div>
-          <span class="m-btn">Call us</span>
-          <span class="m-broken" aria-hidden="true">⚠ image failed to load</span>
         </div>
       </div>
 
-      <p class="cap2"><span>One storefront site, before and after.</span><span>The switch works.</span></p>
+      <p class="cap2"><span>One storefront website, rebuilt in place.</span><span>Pull again to return.</span></p>
     </div>
-    <p class="cap">The dim, half-broken site a Westside business is stuck with — relit and rebuilt. <b>SiteSmith turns the lights on.</b></p>
+    <p class="cap">A dated small-business site is taken apart, reflowed, and finished inside the storefront window. <b>The light arrives only after the rebuild is done.</b></p>
   </div>
 
   <div class="hero-ask">
     <a class="ask" href="#book">Book the 15-minute call</a>
-    <span class="aside">A 15-minute call, a single checklist, a finished site. Flat fee, quoted before work starts.</span>
+    <span class="aside">A 15-minute call, a single checklist, a finished site. Three flat fees, $1,500 to $4,500+, listed below.</span>
   </div>
 </div>
 
@@ -372,6 +435,14 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
       <div class="frame" style="max-width:none;margin:0">
         <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">sometimesourdough.com</span></div>
         <div class="mini" style="min-height:288px">
+          <div class="assembly-plan" aria-hidden="true">
+            <i class="plan-piece plan-name"></i>
+            <i class="plan-piece plan-sub"></i>
+            <i class="plan-piece plan-hero"></i>
+            <i class="plan-piece plan-hours"></i>
+            <i class="plan-piece plan-form"></i>
+            <span class="plan-note">Plan in hand · building as you scroll</span>
+          </div>
           <div class="p wait sd-name" data-p="p-name">Sometime Sourdough</div>
           <div class="p wait sd-sub" data-p="p-name">Naturally leavened, baked some of the time</div>
           <div class="p wait sd-hero" data-p="p-hero">
@@ -398,14 +469,13 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
           </div>
         </div>
       </div>
-      <p class="cap">Sometime Sourdough, a family bakery. Portfolio project, launched July 2026 — built from one checklist, shown assembling the way it was built.</p>
+      <p class="cap">Sometime Sourdough, a family bakery. This portfolio project launched in July 2026. It was built from one checklist and is shown assembling the way it was built.</p>
     </div>
   </div>
 </section>
 
 <section id="pricing">
-  <h2>Three flat fees. Quoted before work starts.</h2>
-  <p class="lede">No hourly meter, no surprise line items. Each tier caps pages, forms, and revision rounds in writing, so the price you accept is the price you pay.</p>
+  <h2 class="cap pricing-heading">Three flat fees, quoted before work starts.</h2>
   <fieldset class="speed">
     <legend>Production schedule</legend>
     <div class="opts">
@@ -414,32 +484,34 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
       <div><input type="radio" name="speed" id="speed-pri">
         <label for="speed-pri"><b>Priority</b>first draft in 2 business days, front of the queue</label></div>
     </div>
-    <p class="cap" style="max-width:60ch">Priority is a flat premium, quoted like everything else: +$400 on Launch, +$700 on Standard, priced with scope on Plus. Same pages, same revision rounds &mdash; the premium buys the schedule, not shortcuts.</p>
+    <p class="cap" style="max-width:60ch">Priority is a flat premium, quoted like everything else: +$400 on Launch, +$700 on Standard, priced with scope on Plus. The pages and revision rounds stay the same. The premium buys the schedule, not shortcuts.</p>
   </fieldset>
   <div class="tiers">
     <div class="placard">
       <div class="price"><span class="std-only">$1,500</span><span class="pri">$1,900</span></div>
       <div class="name">Launch</div>
       <p>A focused brochure site from content you provide. One page done properly beats five done loosely.</p>
-      <p class="cap">One revision round &middot; first draft in <span class="std-only">5</span><span class="pri">2</span> business days</p>
+      <p class="cap">One revision round, first draft in <span class="std-only">5</span><span class="pri">2</span> business days</p>
     </div>
     <div class="placard std">
       <div class="price"><span class="std-only">$2,800</span><span class="pri">$3,500</span></div>
       <div class="name">Standard</div>
       <p>A larger site with bounded copywriting, a form or booking piece, and help getting listed where locals look.</p>
-      <p class="cap">Two revision rounds · most clients choose this</p>
+      <p class="cap">Two revision rounds, most clients choose this</p>
     </div>
     <div class="placard">
       <div class="price">$4,500+</div>
       <div class="name">Plus</div>
       <p>The Standard base plus separately scoped modules, each quoted in writing before it's built.</p>
-      <p class="cap">Scoped per module &middot; <span class="std-only">quoted in writing</span><span class="pri">priority quoted with scope</span></p>
+      <p class="cap">Scoped per module, <span class="std-only">quoted in writing</span><span class="pri">priority quoted with scope</span></p>
     </div>
   </div>
+  <p class="lede">No hourly meter, no surprise line items. Each tier caps pages, forms, and revision rounds in writing, so the price you accept is the price you pay.</p>
   <p class="cap" style="max-width:60ch">Half reserves your production slot; the rest is due on acceptance, before the site goes live. Monthly care afterward is optional and bounded, or take the runbook and keys, documented, no strings.</p>
 </section>
 
 <section class="process">
+  <p class="cap">Process · the client-side commitment</p>
   <h2>Your part is three appointments long.</h2>
   <p>One kickoff call. One content handoff, complete, from one decision-maker. Consolidated approvals at draft and at launch. That's the whole ask; the rest is ours.</p>
   <p>First complete draft lands within 5 business days of an accepted ready-to-start checklist (2 business days on a priority slot). When your inputs pause, the clock pauses with them, and restarts are scheduled honestly against capacity.</p>
@@ -455,7 +527,7 @@ footer .cols{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
 </div>
 <footer>
   <div class="wrap cols">
-    <span><b>SiteSmith</b> · Santa Monica, California · sitesmith.la</span>
+    <span><b>SiteSmith</b>, Santa Monica, California, sitesmith.la</span>
     <span>Flat-fee websites for Westside businesses. Every claim on this page is real.</span>
   </div>
 </footer>
@@ -466,14 +538,14 @@ document.documentElement.classList.add('js');
 var scene=document.getElementById('scene'),cord=document.getElementById('cord');
 var say=cord.querySelector('.say');
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function setLit(on){
+function setRevamped(on){
   scene.classList.toggle('lit',on);
   cord.setAttribute('aria-pressed',String(on));
-  say.textContent=on?'Turn them off again':'Turn the lights on';
+  say.textContent=on?'Pull to see the old site':'Pull to watch the rebuild';
 }
-/* ?state=lit / #lit: QA hook — load directly in the lit state */
-setLit(reduce||location.search.indexOf('state=lit')>-1||location.hash==='#lit');
-cord.addEventListener('click',function(){setLit(!scene.classList.contains('lit'));});
+/* ?state=after / #after: QA hook for loading directly in the rebuilt state. */
+setRevamped(reduce||location.search.indexOf('state=after')>-1||location.hash==='#after');
+cord.addEventListener('click',function(){setRevamped(!scene.classList.contains('lit'));});
 /* Exhibit 2: checklist items check themselves off as they scroll into view;
    each one's part arrives in the frame. Reduced motion / no IO: everything shown. */
 var items=[].slice.call(document.querySelectorAll('#check li'));
@@ -488,13 +560,13 @@ function arrive(li){
 if(reduce||narrow||!('IntersectionObserver' in window)){
   items.forEach(arrive);
 }else{
-  /* an item checks off when it crosses the upper 60% of the viewport,
-     so each piece arrives as you actually pass its line */
+  /* Begin installation while an item approaches the viewport, keeping the
+     scroll-linked sequence intact without leaving the frame blank. */
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(e.isIntersecting){arrive(e.target);io.unobserve(e.target);}
     });
-  },{threshold:0,rootMargin:'0px 0px -40% 0px'});
+  },{threshold:0,rootMargin:'0px 0px 45% 0px'});
   items.forEach(function(li){io.observe(li);});
 }
 </script>
